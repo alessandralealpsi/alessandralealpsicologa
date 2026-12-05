@@ -71,12 +71,12 @@ export const Route = createFileRoute("/")({
 });
 
 const TEMAS = [
-  { n: "01", t: "Autoconhecimento corporal e emocional" },
-  { n: "02", t: "Sexualidade, prazer e desejo sexual" },
-  { n: "03", t: "Autoestima e autocuidado" },
-  { n: "04", t: "Relacionamentos" },
-  { n: "05", t: "Bloqueios e mitos sobre a sexualidade" },
-  { n: "06", t: "Saúde emocional nas diferentes fases da vida" },
+  "Autoconhecimento corporal e emocional",
+  "Sexualidade, prazer e desejo sexual",
+  "Autoestima e autocuidado",
+  "Relacionamentos",
+  "Bloqueios e mitos sobre a sexualidade",
+  "Saúde emocional nas diferentes fases da vida",
 ];
 
 const CONCEITOS = [
@@ -120,7 +120,7 @@ const ETAPAS = [
     n: "01",
     label: "Contato inicial",
     sub: "Via WhatsApp",
-    text: "Você clica no botão de agendamento e conversa diretamente comigo pelo WhatsApp. Nesse primeiro momento, podemos tirar suas dúvidas iniciais sobre a consulta e verificar os horários disponíveis na agenda.",
+    text: "Você clica no botão de agendamento e conversa diretamente comigo pelo WhatsApp. Nesse primeiro momento, podemos tirar suas dúvidas iniciais sobre a sessão e verificar os horários disponíveis na agenda.",
   },
   {
     n: "02",
@@ -177,7 +177,7 @@ function Index() {
                   <span className="hairline-accent" />
                   <p className="eyebrow mt-7">Atendimento online e presencial no Tatuapé, São Paulo.</p>
                   <h1 className="mt-6 text-[2.1rem] leading-[1.12] sm:text-4xl lg:text-[2.95rem]">
-                    Psicoterapia para mulheres adultas: um espaço para compreender seu corpo, seu
+                    Psicoterapia para mulheres: um espaço para compreender seu corpo, seu
                     desejo e sua sexualidade.
                   </h1>
                 </Reveal>
@@ -186,10 +186,10 @@ function Index() {
               <div className="lg:pt-28">
                 <Reveal delay={140}>
                   <p className="max-w-xl text-[0.975rem] text-muted-foreground">
-                    Para mulheres que buscam trilhar um caminho de autoconhecimento e autocuidado,
-                    compreendendo e elaborando dificuldades relacionadas à sexualidade, ao desejo
-                    sexual, à autoestima, aos relacionamentos e à saúde emocional, nas diferentes
-                    fases da vida.
+                    Psicóloga para mulheres adultas que buscam trilhar um caminho de
+                    autoconhecimento e autocuidado, compreendendo e elaborando dificuldades
+                    relacionadas à sexualidade, ao desejo sexual, à autoestima, aos relacionamentos
+                    e à saúde emocional, nas diferentes fases da vida.
                   </p>
                   <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <a
@@ -276,50 +276,54 @@ function Index() {
           </div>
         </section>
 
-        {/* TEMAS */}
-        <section className="bg-card py-20 md:py-28">
+        {/* PSICOTERAPIA */}
+        <section id="psicoterapia" className="py-20 md:py-28">
           <div className="mx-auto max-w-[84rem] px-6 md:px-10">
-            <Reveal className="max-w-2xl">
-              <p className="eyebrow">Com o que podemos trabalhar</p>
-              <h2 className="mt-6 text-[2rem] sm:text-4xl">Alguns temas que podemos trabalhar</h2>
+            <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+              <Reveal>
+                <p className="eyebrow">Psicoterapia</p>
+                <h2 className="mt-6 max-w-md text-[2rem] sm:text-4xl">Psicoterapia individual</h2>
+                <p className="mt-7 max-w-md text-[0.975rem] text-muted-foreground">
+                  O acompanhamento psicológico voltado para a saúde sexual e o bem-estar feminino é
+                  um processo contínuo, seguro e confidencial.
+                </p>
+              </Reveal>
+
+              <Reveal delay={140}>
+                <dl className="divide-y divide-border border-y border-border">
+                  {CONCEITOS.map((c) => (
+                    <div key={c.t} className="grid gap-2 py-8 sm:grid-cols-[10rem_1fr] sm:gap-8">
+                      <dt className="font-display text-2xl text-primary-dark">{c.t}</dt>
+                      <dd className="text-[0.95rem] text-muted-foreground">{c.d}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="eyebrow mt-8">Cuidado também é autoconhecimento</p>
+              </Reveal>
+            </div>
+
+            <Reveal className="mt-20 max-w-2xl">
+              <span className="hairline-accent" aria-hidden="true" />
+              <h2 className="mt-7 text-[2rem] sm:text-4xl">
+                Alguns temas que podemos trabalhar
+              </h2>
             </Reveal>
 
             <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {TEMAS.map((item, i) => (
-                <Reveal as="li" key={item.n} delay={i * 90}>
+              {TEMAS.map((tema, i) => (
+                <Reveal as="li" key={tema} delay={i * 90}>
                   <div className="h-full border-t border-border pt-6">
-                    <span className="numeral">{item.n}</span>
-                    <h3 className="mt-3 max-w-xs text-xl leading-snug sm:text-2xl">{item.t}</h3>
+                    <h3 className="max-w-xs text-xl leading-snug sm:text-2xl">{tema}</h3>
                     <span className="hairline-accent mt-5" aria-hidden="true" />
                   </div>
                 </Reveal>
               ))}
             </ul>
-          </div>
-        </section>
 
-        {/* PSICOTERAPIA INDIVIDUAL */}
-        <section id="psicoterapia" className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-[84rem] gap-14 px-6 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-            <Reveal>
-              <p className="eyebrow">Psicoterapia</p>
-              <h2 className="mt-6 max-w-md text-[2rem] sm:text-4xl">Psicoterapia individual</h2>
-              <p className="mt-7 max-w-md text-[0.975rem] text-muted-foreground">
-                O acompanhamento psicológico voltado para a saúde sexual e o bem-estar feminino é um
-                processo contínuo, seguro e confidencial.
+            <Reveal className="mt-12">
+              <p className="max-w-xl text-[0.95rem] text-muted-foreground">
+                Esses são alguns exemplos. Você também pode trazer outras questões.
               </p>
-            </Reveal>
-
-            <Reveal delay={140}>
-              <dl className="divide-y divide-border border-y border-border">
-                {CONCEITOS.map((c) => (
-                  <div key={c.t} className="grid gap-2 py-8 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                    <dt className="font-display text-2xl text-primary-dark">{c.t}</dt>
-                    <dd className="text-[0.95rem] text-muted-foreground">{c.d}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="eyebrow mt-8">Cuidado também é autoconhecimento</p>
             </Reveal>
           </div>
         </section>

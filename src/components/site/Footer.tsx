@@ -5,8 +5,8 @@ export function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-[84rem] gap-12 px-6 py-16 md:grid-cols-[1.2fr_1fr_1fr] md:px-10 md:py-20">
         <div>
-          <p className="font-display text-2xl">Alessandra Leal | Psicóloga</p>
-          <p className="eyebrow mt-3">{CRP}</p>
+          <p className="font-display text-2xl">Alessandra Gonçalves Leal</p>
+          <p className="eyebrow mt-3">Psicóloga {CRP}</p>
           <span className="hairline-accent mt-6" aria-hidden="true" />
           <p className="mt-6 max-w-xs text-sm text-muted-foreground">
             Psicoterapia individual voltada ao bem-estar sexual feminino, ao autoconhecimento e à
