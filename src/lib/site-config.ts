@@ -22,7 +22,7 @@ export const INSTAGRAM_URL = "https://instagram.com/alessandraleal.psi";
 export const EMAIL = "alessandraleal.psi@gmail.com";
 
 /** Endereço profissional — inserir quando existir (deixar null oculta a informação). */
-export const ADDRESS: string | null = null;
+export const ADDRESS: string | null = "Tatuapé, São Paulo/SP";
 
 export const whatsappHref = () => "https://wa.me/message/UWR2P6GGKDDEE1";
 
@@ -31,5 +31,6 @@ export const NAV_LINKS = [
   { label: "Sobre mim", href: "#sobre-mim" },
   { label: "Psicoterapia", href: "#psicoterapia" },
   { label: "Como funciona", href: "#como-funciona" },
+  { label: "Perguntas frequentes", href: "#perguntas-frequentes" },
   { label: "Contato", href: "#contato" },
 ];

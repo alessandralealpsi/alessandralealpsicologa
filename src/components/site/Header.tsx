@@ -28,7 +28,7 @@ export function Header() {
         </a>
 
         <div className="flex shrink-0 items-center gap-8">
-          <nav aria-label="Navegação principal" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Navegação principal" className="hidden items-center gap-6 xl:flex">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -55,7 +55,7 @@ export function Header() {
             aria-controls="menu-mobile"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-primary lg:hidden"
+            className="inline-flex size-11 items-center justify-center text-foreground transition-colors hover:text-primary xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -65,7 +65,7 @@ export function Header() {
       {open && (
         <div
           id="menu-mobile"
-          className="border-t border-border bg-background px-6 pb-8 pt-2 lg:hidden"
+          className="border-t border-border bg-background px-6 pb-8 pt-2 xl:hidden"
         >
           <nav aria-label="Navegação principal (mobile)" className="flex flex-col">
             {NAV_LINKS.map((link) => (

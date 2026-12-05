@@ -68,6 +68,13 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="border-t border-border px-6 py-8 md:px-10">
+        <p className="mx-auto max-w-[84rem] text-sm leading-relaxed text-muted-foreground">
+          Este site e o WhatsApp não são canais de emergência. Em crise, ligue para o CVV (188) ou,
+          em risco imediato, para o SAMU (192).
+        </p>
+      </div>
+
       <div className="mx-auto flex max-w-[84rem] flex-col gap-2 border-t border-border px-6 py-8 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-10">
         <p>© {new Date().getFullYear()} Alessandra Leal. Todos os direitos reservados.</p>
         {/* Espaço reservado para informações profissionais obrigatórias adicionais. */}
