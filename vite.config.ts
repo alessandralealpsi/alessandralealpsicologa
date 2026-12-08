@@ -6,10 +6,21 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Netlify sets NETLIFY=true during its builds: there the site is exported as
+// static HTML (prerendered) into dist/client, with no server functions.
+const isNetlify = process.env.NETLIFY === "true" || process.env.STATIC_EXPORT === "true";
+
 export default defineConfig({
+  ...(isNetlify ? { nitro: false as const } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isNetlify
+      ? {
+          prerender: { enabled: true, crawlLinks: false, failOnError: true },
+          pages: [{ path: "/" }, { path: "/sitemap.xml" }],
+        }
+      : {}),
   },
 });
