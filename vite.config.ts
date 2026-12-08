@@ -8,7 +8,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // Netlify sets NETLIFY=true during its builds: there the site is exported as
 // static HTML (prerendered) into dist/client, with no server functions.
-const isNetlify = process.env.NETLIFY === "true" || process.env.STATIC_EXPORT === "true";
+const isNetlify = process.env["NETLIFY"] === "true" || process.env["STATIC_EXPORT"] === "true";
 
 export default defineConfig({
   ...(isNetlify ? { nitro: false as const } : {}),
